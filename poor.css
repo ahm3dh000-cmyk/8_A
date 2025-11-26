@@ -1,0 +1,894 @@
+/* -------------------------
+   ريسيت Body أساسي
+------------------------- */
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #002763; /* خلفية بيضاء */
+  color: #000000;           /* النص أسود */
+  line-height: 1.6;
+}
+
+/* إعادة تعيين لكل العناصر */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+  color: inherit;
+  font-family: inherit;
+}
+
+/* الروابط */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* القوائم */
+ul, ol {
+  list-style: none;
+}
+
+/* الصور */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+/* ===========================================================================================================================================
+============================================================================================================================================= */
+
+
+/* -------------------------
+   إعدادات Navbar
+------------------------- */
+.navbar {
+  position: sticky; /* يبقى ثابت عند السحب */
+  top: 25px;
+  margin: 25px 0px;
+  z-index: 1000;
+  background-color: #F2F4F6;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  padding: 0.6rem 1rem;
+  display: flex;
+  justify-content: space-between; /* اسم الموقع على جهة والأزرار على جهة أخرى */
+  align-items: center;
+  direction: rtl;
+}
+
+.scroll-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px; /* سمك الخط */
+  background-color: #8b68ce; /* اللون اللي تحبه */
+  width: 0%; /* يبدأ من 0% ويتحرك بالسكول */
+  transition: width 0.25s ease;
+}
+
+
+/* اسم الموقع على اليمين */
+.navbar .navbar-brand {
+  font-size: 1rem;
+  font-weight: bolder;
+  color: #fdaa61;
+  order: 2; /* يظهر على اليمين */
+}
+
+.navbar .navbar-brand1{
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: #021533;
+  order: 2; /* يظهر على اليمين */
+  line-height: .3;
+}
+
+/* حاوية الأزرار على اليسار */
+.navbar .nav-buttons {
+  display: flex;
+  gap: 0.5rem;
+  order: 1; /* تظهر على اليسار */
+}
+
+/* تصميم الأزرار */
+.navbar .btn {
+  padding: 0.4rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1px solid #F2F4F6;
+  background-color: #8452e0;
+  color: #F2F4F6;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* تأثير المرور على الأزرار */
+.navbar .btn:hover {
+  background-color: #F2F4F6;
+  color: #8452e0;
+  border-color: #8452e0;
+}
+
+/* =========================================================================================================================================
+============================================================================================================================================ */
+
+/* -------------------------
+   الهيرو كارد
+------------------------- */
+.hero-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 12px;
+  background-image: url(download.jfif); /* خلفية بسيطة */
+  gap: 2rem;
+  direction: rtl; /* النصوص على اليمين */
+}
+
+/* نصوص الكارد */
+.card-text {
+  flex: 1;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  
+}
+
+/* العناوين والفقرات */
+.card-text h1 {
+  font-size: 2.5rem;
+  margin: 0 0 0.5rem 0; /* فوق 0، تحت 0.5rem */
+  color: #F2F4F6;
+  font-weight: 900;
+  text-align: right;
+}
+
+
+.card-text h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: #F2F4F6;
+  font-weight: 600;
+}
+
+.card-text h3 {
+  font-size: .9rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  color: #f8b422;
+  font-weight: 500;
+
+}
+
+/* أزرار الكارد */
+.card-text .buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  justify-content: flex-start;
+}
+
+.card-text .btn {
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #f8b422;
+  background-color: #f8b422;
+  color: #F2F4F6;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.card-text .btn:hover{
+  background-color: #021533;
+  color: #f8b422;
+  border-color: #f8b422;
+}
+
+/* قسم الصورة */
+.card-image {
+  flex: 0.5; /* حجم أصغر من النصوص */
+  display: flex;
+  justify-content: flex-start; /* الصورة على الجهة الأخرى */
+}
+
+.card-image img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0, 132, 255, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-image img:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 0 35px rgba(0, 132, 255, 0.7), 0 10px 20px rgba(0, 132, 255, 0.2);
+}
+/* ======================================================================================================================================
+========================================================================================================================================= */
+
+/* -------------------------
+   هيدر والكاردات التعريفية
+------------------------- */
+/* السيكشن العام */
+.features-section {
+    padding: 60px 20px;
+    background-color: #021a41;
+    text-align: center;
+}
+
+/* الهيدر */
+.features-section h1 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    font-weight: 900;
+    color: #F2F4F6;
+}
+
+/* Grid للـ features */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 عناصر لكل صف */
+    gap: 30px;
+    justify-items: center;
+    align-items: start;
+}
+
+/* كل feature-item */
+.feature-item {
+    background-color: #010f27;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 300px;      /* ثابت */
+    height: 220px;     /* ثابت لكل الكروت */
+    box-sizing: border-box;  /* padding مش يأثر على الحجم */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+}
+
+/* تأثير hover */
+.feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+    background-color: #95beff4b;
+}
+
+/* الأيقونة */
+.feature-item i {
+    font-size: 2.5rem;
+    color: #f8b422;
+    margin-bottom: 15px;
+    flex-shrink: 0;
+}
+
+/* عنوان الفيتشر */
+.feature-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: 800;
+    color: #F2F4F6;
+    flex-shrink: 0;
+}
+
+/* نص الفيتشر */
+.feature-item p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #f5f5f5;
+    flex-grow: 1;  /* يشغل المساحة المتبقية بدون تغيير الطول */
+}
+/* ======================================================================================================================================
+========================================================================================================================================= */
+
+/* -------------------------
+   كاردات السنوات الدراسية
+------------------------- */
+h1{
+  text-align: center;
+  margin: 40px;
+  color: #F2F4F6;
+  font-weight: 900;
+}
+
+/* ترتيب الصفوف */
+.cards-row {
+  display: flex;
+  justify-content: center; /* لتوسيط الكروت */
+  gap: 20px; /* مسافة بين الكروت */
+  flex-wrap: wrap; /* لو الشاشة صغيرة يروح للسطر التاني */
+  margin-top: 40px;
+}
+
+/* الكارد */
+.card {
+  background-color: #031f4d; /* خلفية أبيض */
+  color: #f8b422; /* موف داكن */
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* ظل */
+  transition: all 0.3s ease;
+  width: 250px; /* عرض ثابت */
+  cursor: pointer;
+  width: 360px;
+  height: 250px;
+  margin: 25px;
+  border-color: #f8b422;
+}
+
+/* hover effect */
+.card:hover {
+  background-color: #c7d2e42f; /* أزرق داكن */
+  color: #ffffff; /* نص برتقاني */
+  transform: scale(1.05); /* تكبير بسيط */
+  box-shadow: 0 15px 25px rgba(0,0,0,0.2); /* ظل أكبر */
+}
+
+/* العناوين داخل الكارد */
+.card h5 {
+  margin: 10px 0;
+  font-weight: 900;
+  font-size: 1.8rem;
+}
+
+/* الرابط */
+.card-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 500;
+  color: inherit; /* ياخد لون الكارد */
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+/* الرابط عند hover */
+.card:hover .card-link {
+  color: #ff7f00; /* برتقالي */
+}
+/* ======================================================================================================================================
+========================================================================================================================================= */
+
+
+/* -------------------------
+   كارد التفاصيل الكبير
+------------------------- */
+.big-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 90%; /* عرض أقل من الشاشة */
+  height: 240px; /* طول الكارد */
+  margin: 2rem auto; /* توسيط الكارد */
+  padding: 2rem;
+  background-image: url(download8.jfif);
+  border-radius: 12px;
+  gap: 2rem;
+  box-sizing: border-box;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* القسم الأيسر */
+.left-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.left-side h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: right;
+  color: #fdaa61;
+}
+
+.left-side h2 {
+  margin: 0;
+  font-size: 2.7rem;
+  font-weight: 900;
+  color: #969191;
+  line-height: .5;
+}
+
+.left-side p {
+  color: #95bdff;
+  font-weight: bold;
+  font-size: 1rem;
+  line-height: .2;
+}
+
+.left-side a {
+  background-image: url(blu.jfif);
+  color: #F2F4F6;
+  font-weight: 700;
+  font-size: .8rem;
+  padding: 7px;
+  border-radius: 20px;
+}
+
+.left-side a:hover {
+  color: #f8b422;
+}
+
+/* القسم الأيمن */
+/* القسم الأيمن */
+.right-side {
+  display: flex;             /* نخلي كل المجموعات في صف */
+  gap: 2rem;                 /* مسافة بين الأعمدة */
+  justify-content: space-between; /* توزيع الأعمدة بالتساوي */
+  flex-wrap: wrap;            /* لو الشاشة ضيقة ينزلوا للسطر */
+}
+
+/* كل مجموعة فقرات (عمود) */
+.paragraph-group {
+  display: flex;
+  flex-direction: column; /* ترتيب العنوان والروابط عمودياً */
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1; /* كل عمود ياخد مساحة متساوية */
+  min-width: 150px; /* أقل عرض للعمود */
+  
+}
+
+/* العنوان داخل كل مجموعة */
+.paragraph-group h6 {
+  margin-bottom: 0.7rem;
+  font-weight: 900;
+  font-size: 1rem;
+  color: #f8b422;
+  background-color: #010f27;
+  border-color: #F2F4F6;
+  border-radius: 10px;
+  padding: 5px;
+  width: 130px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* روابط الفقرات */
+.paragraph-group li a {
+  text-decoration: none;
+  color: #95bdff;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+  
+}
+
+/* تأثير hover على الرابط */
+.paragraph-group li a:hover {
+  color: #f8b422; /* أزرق عند hover */
+}
+
+.big-card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px rgba(0, 102, 255, 0.15);
+}
+/* ======================================================================================================================================
+========================================================================================================================================= */
+
+/* ===============
+الريسبونسيف
+=================*/
+
+/* رسيبونسيف ال ناف بار */
+/* ============================================
+      (1) شاشات أقل من 1200px
+============================================= */
+@media (max-width: 1200px) {
+  .navbar {
+    padding: 0.5rem 0.9rem;
+  }
+
+  .navbar .navbar-brand {
+    font-size: 0.95rem;
+  }
+
+  .navbar .navbar-brand1 {
+    font-size: 1.5rem;
+  }
+
+  .navbar .nav-buttons .btn {
+    padding: 0.35rem 0.9rem;
+    font-size: 0.9rem;
+  }
+}
+
+
+/* ============================================
+      (2) شاشات أقل من 992px
+============================================= */
+@media (max-width: 992px) {
+  .navbar {
+    padding: 0.45rem 0.8rem;
+  }
+
+  .navbar .navbar-brand {
+    font-size: 0.9rem;
+  }
+
+  .navbar .navbar-brand1 {
+    font-size: 1.35rem;
+  }
+
+  .navbar .nav-buttons .btn {
+    padding: 0.32rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .navbar .nav-buttons {
+    gap: 0.4rem;
+  }
+}
+
+
+/* ============================================
+      (3) شاشات أقل من 768px (تابلت)
+============================================= */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.4rem 0.7rem;
+    border-radius: 10px;
+  }
+
+  .navbar .navbar-brand {
+    font-size: 0.8rem;
+  }
+
+  .navbar .navbar-brand1 {
+    font-size: 1.2rem;
+  }
+
+  .navbar .nav-buttons .btn {
+    padding: 0.28rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .navbar .nav-buttons {
+    gap: 0.3rem;
+  }
+}
+
+
+/* ============================================
+      (4) شاشات أقل من 576px (موبايلات متوسطة)
+============================================= */
+@media (max-width: 576px) {
+  .navbar {
+    padding: 0.35rem 0.6rem;
+  }
+
+  .navbar .navbar-brand {
+    font-size: 0.75rem;
+  }
+
+  .navbar .navbar-brand1 {
+    font-size: 1.05rem;
+  }
+
+  .navbar .nav-buttons .btn {
+    padding: 0.25rem 0.55rem;
+    font-size: 0.72rem;
+  }
+
+  .navbar .nav-buttons {
+    gap: 0.25rem;
+  }
+}
+
+
+/* ============================================
+      (5) شاشات أقل من 430px (موبايلات صغيرة)
+============================================= */
+@media (max-width: 430px) {
+  .navbar {
+    padding: 0.3rem 0.5rem;
+  }
+
+  .navbar .navbar-brand {
+    font-size: 0.68rem;
+  }
+
+  .navbar .navbar-brand1 {
+    font-size: 0.95rem;
+    line-height: .2;
+  }
+
+  .navbar .nav-buttons .btn {
+    padding: 0.23rem 0.45rem;
+    font-size: 0.68rem;
+  }
+
+  .navbar .nav-buttons {
+    gap: 0.2rem;
+  }
+}
+
+
+/* ============================================
+      (6) شاشات أقل من 360px (أصغر الشاشات)
+============================================= */
+@media (max-width: 360px) {
+  .navbar {
+    padding: 0.25rem 0.45rem;
+  }
+
+  .navbar .navbar-brand {
+    font-size: 0.6rem;
+  }
+
+  .navbar .navbar-brand1 {
+    font-size: 0.85rem;
+    line-height: .15;
+  }
+
+  .navbar .nav-buttons .btn {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.62rem;
+  }
+
+  .navbar .nav-buttons {
+    gap: 0.15rem;
+  }
+}
+
+/* ========================================================================================================================= */
+/* ========================================================================================================================= */
+/* ========================================================================================================================= */
+/* ========================================================================================================================= */
+/* ========================================================================================================================= */
+/* ========================================================================================================================= */
+
+/* الهيرو كارد */
+/* ==================================================
+      ريسبونسيف موبايل - ترتيب عمودي ومركز
+================================================== */
+@media (max-width: 768px) {
+
+  .hero-card {
+    display: flex;
+    flex-direction: column;      /* الصورة → النصوص → الأزرار */
+    align-items: center;         /* كل حاجة في النص */
+    text-align: center;          /* النصوص في النص */
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
+  }
+
+  /* الصورة */
+  .card-image {
+    order: 1;                    /* الصورة الأول */
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .card-image img {
+    max-width: 260px;
+  }
+
+  /* النصوص */
+  .card-text {
+    order: 2;                    /* النصوص بعد الصورة */
+    text-align: center;
+    width: 100%;
+  }
+
+  .card-text h1 {
+    font-size: 1.4rem;
+    text-align: center;   /* 👈 يخلي كل العناوين في النص */
+  }
+
+  .card-text h2 {
+    font-size: 1rem;
+    text-align: center;   /* 👈 يخلي كل العناوين في النص */
+  }
+
+  .card-text h3 {
+    font-size: 0.9rem;
+    text-align: center;   /* 👈 يخلي كل العناوين في النص */
+  }
+
+  /* الأزرار */
+  .card-text .buttons {
+    order: 3;                    /* الأزرار آخر حاجة */
+    justify-content: center;
+    width: 100%;
+    margin-top: 1rem;
+    gap: 0.8rem;
+  }
+
+  .card-text .btn {
+    font-size: 0.85rem;
+    padding: 0.5rem 1.3rem;
+  }
+}
+
+
+/* ==================================================
+      شاشات أصغر من 430px
+================================================== */
+@media (max-width: 430px) {
+
+  .card-image img {
+    max-width: 210px;
+  }
+
+  .card-text h1 {
+    font-size: 1.2rem;
+  }
+
+  .card-text h2 {
+    font-size: 0.9rem;
+  }
+
+  .card-text h3 {
+    font-size: 0.8rem;
+  }
+
+  .card-text .btn {
+    font-size: 0.75rem;
+    padding: 0.45rem 1rem;
+  }
+}
+
+
+/* ==================================================
+      شاشات أصغر من 360px
+================================================== */
+@media (max-width: 360px) {
+
+  .card-image img {
+    max-width: 180px;
+  }
+
+  .card-text h1 {
+    font-size: 1.05rem;
+  }
+
+  .card-text h2 {
+    font-size: 0.8rem;
+  }
+
+  .card-text h3 {
+    font-size: 0.7rem;
+  }
+
+  .card-text .btn {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.9rem;
+  }
+}
+
+/* =========================================================================================================================== */
+/* =========================================================================================================================== */
+/* =========================================================================================================================== */
+/* =========================================================================================================================== */
+
+/* الكاردات التعريفيه */
+
+@media (max-width: 992px) {
+  .features-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+  }
+
+  .feature-item {
+      width: 45%;       /* نفس العرض لكل الكروت */
+      height: 200px;    /* ثابت */
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .features-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+  }
+
+  .feature-item {
+      width: 90%;       /* كارت واحد في الصف */
+      height: 170px;    /* ثابت */
+      padding: 15px;
+  }
+
+  .feature-item i {
+      font-size: 2rem;
+  }
+
+  .feature-item h3 {
+      font-size: 1rem;
+  }
+
+  .feature-item p {
+      font-size: 0.85rem;
+  }
+}
+
+/* =-============================================================================================================= */
+/* =-============================================================================================================= */
+/* =-============================================================================================================= */
+/* =-============================================================================================================= */
+/* البيج كارد */
+
+@media (max-width: 992px) {
+  .big-card {
+    flex-direction: column;
+    height: auto;          /* طول الكارد يتغير حسب المحتوى */
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .left-side {
+    width: 100%;
+  }
+
+  .right-side {
+    width: 100%;
+    gap: 1rem;
+  }
+
+  .paragraph-group:nth-child(1),
+  .paragraph-group:nth-child(2) {
+    flex: 1;
+    min-width: 45%;
+  }
+
+  .paragraph-group:nth-child(3) {
+    flex: 1 1 100%;
+    margin-top: 1rem;
+     justify-content: center;  /* هنا الفرق */
+  }
+}
+
+@media (max-width: 576px) {
+  .big-card {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .left-side h1 {
+    font-size: 0.9rem;
+  }
+
+  .left-side h2 {
+    font-size: 2rem;
+  }
+
+  .left-side p {
+    font-size: 1rem;
+  }
+
+  .left-side a {
+    font-size: 0.75rem;
+    padding: 5px 8px;
+  }
+
+  .paragraph-group h6 {
+    font-size: 0.9rem;
+  }
+
+  .paragraph-group li a {
+    font-size: 0.8rem;
+  }
+}
